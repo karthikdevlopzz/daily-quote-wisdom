@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Dose of Wisdom</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(45deg, #1a1a2e 0%, #16213e 25%, #0f3460 50%, #e94560 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            color: white;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated background particles */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(255,255,255,0.1) 1px, transparent 1px),
+                radial-gradient(circle at 75% 75%, rgba(255,255,255,0.05) 1px, transparent 1px),
+                radial-gradient(circle at 50% 50%, rgba(255,215,0,0.1) 1px, transparent 1px);
+            background-size: 100px 100px, 150px 150px, 200px 200px;
+            animation: float 20s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px;
+            min-height: 100vh;
+            position: relative;
+            z-index: 2;
+        }
+
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 3rem;
+            background: linear-gradient(45deg, #ffd700, #ffed4e, #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+            animation: titleGlow 3s ease-in-out infinite alternate;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        @keyframes titleGlow {
+            from { 
+                filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.6));
+                transform: scale(1);
+            }
+            to { 
+                filter: drop-shadow(0 0 40px rgba(255, 215, 0, 1));
+                transform: scale(1.02);
+            }
+        }
+
+        /* Separate Quote Display Area */
+        .quote-display {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 25px;
+            padding: 50px;
+            margin: 30px 0;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 
+                0 20px 60px rgba(0,0,0,0.4),
+                inset 0 1px 0 rgba(255,255,255,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quote-display::before {
+            content: '"';
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            font-size: 8rem;
+            color: rgba(255, 215, 0, 0.2);
+            font-family: serif;
+            line-height: 1;
+        }
+
+        .quote-display::after {
+            content: '"';
+            position: absolute;
+            bottom: -40px;
+            right: 20px;
+            font-size: 8rem;
+            color: rgba(255, 215, 0, 0.2);
+            font-family: serif;
+            line-height: 1;
+        }
+
+        .quote-text {
+            font-size: 2.2rem;
+            line-height: 1.5;
+            margin-bottom: 30px;
+            font-style: italic;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            animation: fadeInScale 1s ease-out;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Separate Author Display Area */
+        .author-display {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 237, 78, 0.1));
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            border-radius: 15px;
+            padding: 20px 40px;
+            margin-top: 20px;
+            display: inline-block;
+            position: relative;
+        }
+
+        .author-display::before {
+            content: '—';
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        .quote-author {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #ffd700;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            animation: slideInRight 1s ease-out 0.5s both;
+            padding-left: 20px;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .controls {
+            display: flex;
+            gap: 25px;
+            margin-top: 40px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 18px 40px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            transition: all 0.6s ease;
+            transform: translate(-50%, -50%);
+        }
+
+        .btn:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .btn-new {
+            background: linear-gradient(135deg, #e94560, #f27121);
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-new:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(233, 69, 96, 0.4);
+        }
+
+        .btn-save {
+            background: linear-gradient(135deg, #4ecdc4, #44a08d);
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-save:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(78, 205, 196, 0.4);
+        }
+
+        .btn-save.saved {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            animation: pulse 0.6s ease;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* SIDEBAR - Side Navigation */
+        .sidebar {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 25px 0 0 25px;
+            padding: 30px;
+            height: fit-content;
+            max-height: calc(100vh - 80px);
+            overflow-y: auto;
+            position: fixed;
+            top: 40px;
+            right: 0;
+            z-index: 1000;
+            transform: translateX(0);
+            transition: transform 0.4s ease;
+            box-shadow: 
+                0 20px 60px rgba(0,0,0,0.4),
+                inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+
+        .sidebar.hidden {
+            transform: translateX(100%);
+        }
+
+        /* Navigation toggle button */
+        .nav-toggle {
+            position: fixed;
+            top: 50%;
+            right: 0;
+            transform: translateY(-50%);
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            color: #333;
+            border: none;
+            border-radius: 25px 0 0 25px;
+            padding: 20px 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            z-index: 1001;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.3);
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .nav-toggle:hover {
+            transform: translateY(-50%) translateX(-10px);
+            box-shadow: -10px 0 25px rgba(255, 215, 0, 0.4);
+        }
+
+        .nav-toggle.sidebar-open {
+            transform: translateY(-50%) translateX(-350px);
+        }
+
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .sidebar h2 {
+            font-size: 1.8rem;
+            color: #ffd700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .close-sidebar {
+            background: rgba(233, 69, 96, 0.8);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-sidebar:hover {
+            background: rgba(233, 69, 96, 1);
+            transform: scale(1.1);
+        }
+
+        .favorites-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .favorite-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .favorite-item:hover {
+            background: rgba(255, 215, 0, 0.1);
+            transform: translateX(10px);
+            border-color: rgba(255, 215, 0, 0.5);
+        }
+
+        .favorite-quote-text {
+            font-size: 1.1rem;
+            font-style: italic;
+            margin-bottom: 12px;
+            line-height: 1.4;
+            color: #fff;
+        }
+
+        .favorite-author-text {
+            font-size: 1rem;
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        .remove-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(233, 69, 96, 0.8);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .remove-btn:hover {
+            background: rgba(233, 69, 96, 1);
+            transform: scale(1.2);
+        }
+
+        .empty-message {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+            font-style: italic;
+            padding: 40px 20px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .heart-icon {
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .heart-filled {
+            color: #ff6b6b;
+            animation: heartBeat 0.8s ease;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.2); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.1); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 90%;
+                right: 5%;
+                border-radius: 25px;
+            }
+            
+            .nav-toggle.sidebar-open {
+                transform: translateY(-50%) translateX(calc(-90vw + 50px));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .quote-text {
+                font-size: 1.6rem;
+            }
+            
+            .quote-display {
+                padding: 30px;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 250px;
+                justify-content: center;
+            }
+
+            .sidebar {
+                width: 95%;
+                right: 2.5%;
+            }
+
+            .nav-toggle.sidebar-open {
+                transform: translateY(-50%) translateX(calc(-95vw + 40px));
+            }
+        }
+
+        /* Custom Scrollbar */
+        .sidebar::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .sidebar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="main-content">
+            <h1>Daily Dose of Wisdom</h1>
+            
+            <!-- Separate Quote Display Area -->
+            <div class="quote-display">
+                <div class="quote-text" id="quote-text">Loading wisdom...</div>
+                
+                <!-- Separate Author Display Area -->
+                <div class="author-display">
+                    <div class="quote-author" id="quote-author">Quote Generator</div>
+                </div>
+            </div>
+            
+            <div class="controls">
+                <button class="btn btn-new" onclick="getNewQuote()">
+                    ✨ New Quote
+                </button>
+                <button class="btn btn-save" id="save-btn" onclick="toggleFavorite()">
+                    <span class="heart-icon" id="heart-icon">🤍</span>
+                    <span id="save-text">Save Quote</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Toggle Button -->
+    <button class="nav-toggle" id="nav-toggle" onclick="toggleSidebar()">
+        FAVORITES
+    </button>
+
+    <!-- SIDEBAR - Side Navigation -->
+    <div class="sidebar hidden" id="sidebar">
+        <div class="sidebar-header">
+            <h2>⭐ Favorite Quotes</h2>
+            <button class="close-sidebar" onclick="toggleSidebar()" title="Close sidebar">×</button>
+        </div>
+        <div class="favorites-list" id="favorites-list">
+            <div class="empty-message">
+                📚 No favorite quotes yet!<br>
+                Save some inspiring wisdom to build your personal collection. ✨
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const quotes = [
+            {
+                text: "The only way to do great work is to love what you do.",
+                author: "Steve Jobs"
+            },
+            {
+                text: "Innovation distinguishes between a leader and a follower.",
+                author: "Steve Jobs"
+            },
+            {
+                text: "Life is what happens to you while you're busy making other plans.",
+                author: "John Lennon"
+            },
+            {
+                text: "The future belongs to those who believe in the beauty of their dreams.",
+                author: "Eleanor Roosevelt"
+            },
+            {
+                text: "It is during our darkest moments that we must focus to see the light.",
+                author: "Aristotle"
+            },
+            {
+                text: "Success is not final, failure is not fatal: it is the courage to continue that counts.",
+                author: "Winston Churchill"
+            },
+            {
+                text: "The only impossible journey is the one you never begin.",
+                author: "Tony Robbins"
+            },
+            {
+                text: "In the middle of difficulty lies opportunity.",
+                author: "Albert Einstein"
+            },
+            {
+                text: "What lies behind us and what lies before us are tiny matters compared to what lies within us.",
+                author: "Ralph Waldo Emerson"
+            },
+            {
+                text: "Believe you can and you're halfway there.",
+                author: "Theodore Roosevelt"
+            },
+            {
+                text: "The only person you are destined to become is the person you decide to be.",
+                author: "Ralph Waldo Emerson"
+            },
+            {
+                text: "Don't watch the clock; do what it does. Keep going.",
+                author: "Sam Levenson"
+            },
+            {
+                text: "Whether you think you can or you think you can't, you're right.",
+                author: "Henry Ford"
+            },
+            {
+                text: "The best time to plant a tree was 20 years ago. The second best time is now.",
+                author: "Chinese Proverb"
+            },
+            {
+                text: "Your limitation—it's only your imagination.",
+                author: "Unknown"
+            }
+        ];
+
+        let currentQuote = null;
+        let sidebarVisible = true;
+
+        // localStorage functions
+        function loadFavorites() {
+            const stored = localStorage.getItem('favoriteQuotes');
+            return stored ? JSON.parse(stored) : [];
+        }
+
+        function saveFavorites(favorites) {
+            localStorage.setItem('favoriteQuotes', JSON.stringify(favorites));
+        }
+
+        function getRandomQuote() {
+            const randomIndex = Math.floor(Math.random() * quotes.length);
+            return quotes[randomIndex];
+        }
+
+        function displayQuote(quote) {
+            currentQuote = quote;
+            const quoteText = document.getElementById('quote-text');
+            const quoteAuthor = document.getElementById('quote-author');
+            
+            // Reset animations
+            quoteText.style.animation = 'none';
+            quoteAuthor.style.animation = 'none';
+            
+            setTimeout(() => {
+                quoteText.textContent = quote.text;
+                quoteAuthor.textContent = quote.author;
+                quoteText.style.animation = 'fadeInScale 1s ease-out';
+                quoteAuthor.style.animation = 'slideInRight 1s ease-out 0.5s both';
+            }, 50);
+            
+            updateSaveButton();
+        }
+
+        function getNewQuote() {
+            let newQuote;
+            do {
+                newQuote = getRandomQuote();
+            } while (currentQuote && newQuote.text === currentQuote.text);
+            
+            displayQuote(newQuote);
+        }
+
+        function isQuoteFavorited(quote) {
+            const favorites = loadFavorites();
+            return favorites.some(fav => fav.text === quote.text && fav.author === quote.author);
+        }
+
+        function updateSaveButton() {
+            const saveBtn = document.getElementById('save-btn');
+            const heartIcon = document.getElementById('heart-icon');
+            const saveText = document.getElementById('save-text');
+            
+            if (isQuoteFavorited(currentQuote)) {
+                saveBtn.classList.add('saved');
+                heartIcon.textContent = '❤️';
+                heartIcon.classList.add('heart-filled');
+                saveText.textContent = 'Saved!';
+            } else {
+                saveBtn.classList.remove('saved');
+                heartIcon.textContent = '🤍';
+                heartIcon.classList.remove('heart-filled');
+                saveText.textContent = 'Save Quote';
+            }
+        }
+
+        function toggleFavorite() {
+            if (!currentQuote) return;
+            
+            let favorites = loadFavorites();
+            const index = favorites.findIndex(fav => 
+                fav.text === currentQuote.text && fav.author === currentQuote.author
+            );
+            
+            if (index > -1) {
+                favorites.splice(index, 1);
+            } else {
+                favorites.push({...currentQuote});
+            }
+            
+            saveFavorites(favorites);
+            updateSaveButton();
+            updateFavoritesList();
+        }
+
+        function removeFavorite(index) {
+            let favorites = loadFavorites();
+            favorites.splice(index, 1);
+            saveFavorites(favorites);
+            updateFavoritesList();
+            if (currentQuote) {
+                updateSaveButton();
+            }
+        }
+
+        function updateFavoritesList() {
+            const favoritesList = document.getElementById('favorites-list');
+            const favorites = loadFavorites();
+            
+            if (favorites.length === 0) {
+                favoritesList.innerHTML = `
+                    <div class="empty-message">
+                        📚 No favorite quotes yet!<br>
+                        Save some inspiring wisdom to build your personal collection. ✨
+                    </div>
+                `;
+                return;
+            }
+            
+            favoritesList.innerHTML = favorites.map((quote, index) => `
+                <div class="favorite-item">
+                    <button class="remove-btn" onclick="removeFavorite(${index})" title="Remove from favorites">×</button>
+                    <div class="favorite-quote-text">"${quote.text}"</div>
+                    <div class="favorite-author-text">— ${quote.author}</div>
+                </div>
+            `).join('');
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const navToggle = document.getElementById('nav-toggle');
+            
+            sidebar.classList.toggle('hidden');
+            navToggle.classList.toggle('sidebar-open');
+        }
+
+        // Initialize the app
+        window.addEventListener('load', () => {
+            displayQuote(getRandomQuote());
+            updateFavoritesList();
+        });
+    </script>
+</body>
+</html>
